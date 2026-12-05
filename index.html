@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808"><meta name="description" content="RAAS — Book your journey across Tigray.">
+  <title>RAAS — Your Journey. Your Time. Your Confidence.</title>
+  <link rel="icon" href="assets/raas-logo-4k.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top" aria-label="RAAS home"><img src="assets/raas-logo-4k.png" alt="RAAS official crown R logo"><span>RAAS</span></a><nav><a href="#booking" data-en="Book a trip" data-ti="ጉዕዞ ሕዘዝ">Book a trip</a><a href="#how" data-en="How it works" data-ti="ከመይ ይሰርሕ">How it works</a></nav><div class="language-switch" role="group" aria-label="Language"><button type="button" class="language-option active" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" class="language-option" data-lang="ti" aria-pressed="false">ትግ</button></div><a class="top-cta" href="#booking" data-en="Find a bus" data-ti="ኣውቶቡስ ድለ">Find a bus <span>↗</span></a></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><i></i> <span data-en="TRAVEL ACROSS TIGRAY" data-ti="ኣብ ትግራይ ተጓዓዙ">TRAVEL ACROSS TIGRAY</span></div><h1><span data-en-html="Every journey<br>starts <em>here.</em>" data-ti-html="ጉዕዞኹም<br>ኣብዚ <em>ይጅምር።</em>">Your next<br>journey starts <em>here.</em></span></h1><a class="hero-link" href="#booking"><span data-en="PLAN YOUR JOURNEY" data-ti="ጉዕዞኹም ኣዳልዉ">PLAN YOUR JOURNEY</span> <span>↓</span></a></div>
+      <div class="hero-art" aria-hidden="true"><img class="hero-logo" src="assets/raas-logo-4k.png" alt=""></div>
+      <div class="hero-bottom"><span>MADE FOR THE ROADS OF TIGRAY</span><span>RAAS <b>●</b> PASSENGER</span></div>
+    </section>
+    <section class="booking-section" id="booking">
+      <div class="section-kicker"><span data-en="01 — PLAN YOUR TRIP" data-ti="01 — ጉዕዞኹም ኣዳልዉ">01 — PLAN YOUR TRIP</span></div><div class="booking-heading"><h2><span data-en-html="Choose your<br>route." data-ti-html="መስመር ጉዕዞኹም<br>ምረጹ">Choose your<br>route.</span></h2></div>
+      <div class="route-panel">
+        <div class="route-fields">
+          <div class="city-field" data-picker="origin"><span data-en="DEPARTURE CITY" data-ti="ከተማ መበገሲ">DEPARTURE CITY</span><button class="picker-trigger" id="originTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="originPicker"><span class="picker-value" data-placeholder-en="Choose departure" data-placeholder-ti="መበገሲ ምረጹ">Choose departure</span><span class="picker-chevron">⌄</span></button><div class="city-picker" id="originPicker" role="listbox" aria-label="Departure city" hidden></div><b class="field-index">FROM</b></div>
+          <button class="swap" id="swapCities" type="button" aria-label="Swap cities">⇄</button>
+          <div class="city-field" data-picker="destination"><span data-en="DESTINATION CITY" data-ti="ከተማ መዳረሻ">DESTINATION CITY</span><button class="picker-trigger" id="destinationTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="destinationPicker"><span class="picker-value" data-placeholder-en="Choose destination" data-placeholder-ti="መዳረሻ ምረጹ">Choose destination</span><span class="picker-chevron">⌄</span></button><div class="city-picker" id="destinationPicker" role="listbox" aria-label="Destination city" hidden></div><b class="field-index">TO</b></div>
+          <button class="search-button" id="searchBuses" type="button"><span data-en="FIND BUSES" data-ti="ኣውቶቡሳት ድለ">FIND BUSES</span> <span>↗</span></button>
+        </div>
+        <p class="route-note" id="routeNote"><span data-en="Select your departure and destination to see available demo buses." data-ti="ኣውቶቡስ ንምርኣይ ከተማ መበገሲን መዳረሻን ምረጽ።">Select your departure and destination to see available demo buses.</span></p>
+      </div>
+
+    </section>
+    <section class="results-section" id="results" hidden>
+      <div class="results-top"><div><div class="section-kicker"><span data-en="02 — AVAILABLE OPTIONS" data-ti="02 — ዘለዉ ኣማራጺታት">02 — AVAILABLE OPTIONS</span></div><h2><span data-en-html="Your buses<span>.</span>" data-ti-html="ኣውቶቡሳትካ<span>.</span>">Your buses<span>.</span></span></h2><p id="routeTitle"></p></div><span class="demo-tag"><span data-en="DEMO SCHEDULES" data-ti="ናይ ሙከራ መደብ">DEMO SCHEDULES</span></span></div>
+      <div class="bus-list" id="busList"></div>
+      <p class="demo-disclaimer"><span data-en="These are sample buses and fares for demonstrating the booking flow. They are not live operator schedules or confirmed departures." data-ti="እዚኦም ንምርኢት ዝተዳለዉ ኣውቶቡሳትን ዋጋታትን እዮም። ናይ ሓቂ መደብ ወይ ዝተረጋገጸ ጉዕዞ ኣይኮኑን።">These are sample buses and fares for demonstrating the booking flow. They are not live operator schedules or confirmed departures.</span></p>
+    </section>
+    <section class="how-section" id="how"><div class="section-kicker"><span data-en="03 — THE PROCESS" data-ti="03 — ኣገባብ ኣሰራርሓ">03 — THE PROCESS</span></div><h2><span data-en-html="Simple from<br>start to <em>seat.</em>" data-ti-html="ብቀሊሉ ካብ መጀመርታ ክሳብ <em>መቀመጢ</em>">Simple from<br>start to <em>seat.</em></span></h2><div class="steps"><article><span>01</span><h3 data-en="Choose cities" data-ti="ከተማታት ምረጹ">Choose cities</h3><p data-en="Set where your journey begins and ends." data-ti="ከተማ መበገሲኹምን ከተማ መዳረሻኹምን ምረጹ">Set where your journey begins and ends.</p></article><article><span>02</span><h3 data-en="Choose a bus" data-ti="ኣውቶቡስ ምረጹ">Choose a bus</h3><p data-en="Compare the sample options and select one." data-ti="ዘለዉ ኣማራጺታት ኣነጻጽሩ፣ እቲ ዝሰማማዓኩም ኣውቶቡስ ምረጹ">Compare the sample options and select one.</p></article><article><span>03</span><h3 data-en="Demo payment" data-ti="ክፍሊት ይፈጽሙ">Demo payment</h3><p data-en="Explore payment methods in a clearly marked demo checkout." data-ti="ኣብዚ ናይ ሙከራ ክፍሊት ዝተዳለዉ ኣገባባት ክፍሊት ርአዩ">Explore payment methods in a clearly marked demo checkout.</p></article></div></section>
+    <footer><a class="footer-brand" href="#top"><img src="assets/raas-logo-4k.png" alt=""> RAAS</a><span>YOUR JOURNEY. YOUR TIME. YOUR CONFIDENCE.</span><small>© 2026 RAAS · TIGRAY, ETHIOPIA</small></footer>
+  </main>
+  <div class="modal-backdrop" id="checkout" hidden><section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="modal-close" id="closeCheckout" aria-label="Close">×</button><div class="section-kicker"><span data-en="DEMO CHECKOUT" data-ti="ክፍሊት ይፈጽሙ">DEMO CHECKOUT</span></div><h2 id="checkoutTitle"><span data-en="Reserve your seat." data-ti="መቀመጢኻ ሓዝ።">Reserve your seat.</span></h2><div class="checkout-summary" id="checkoutSummary"></div><div class="payment-title"><span data-en="CHOOSE A DEMO PAYMENT METHOD" data-ti="ኣገባብ ክፍሊት ምረጹ">CHOOSE A DEMO PAYMENT METHOD</span></div><div class="payment-options" id="paymentOptions"><button type="button" class="payment-option selected" data-method="Telebirr"><span class="payment-mark">T</span><span>Telebirr</span><i>✓</i></button><button type="button" class="payment-option" data-method="CBE Birr"><span class="payment-mark">C</span><span>CBE Birr</span><i>✓</i></button><button type="button" class="payment-option" data-method="Bank card"><span class="payment-mark">▰</span><span>Bank card</span><i>✓</i></button></div><p class="payment-warning"><span data-en="DEMO ONLY — no money will be charged or transferred." data-ti="ናይ ሙከራ ጥራይ — ገንዘብ ኣይክኽፈልን ወይ ኣይክለኣኽን እዩ።">DEMO ONLY — no money will be charged or transferred.</span></p><button class="pay-button" id="completePayment"><span data-en="CONFIRM DEMO BOOKING" data-ti="ክፍሊት ይፈጽሙ">CONFIRM DEMO BOOKING</span> <span>↗</span></button><div class="booking-confirmation" id="bookingConfirmation" hidden></div></section></div>
+</body></html>
